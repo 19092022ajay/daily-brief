@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brief · Tuesday, 15 December 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #0A0A0A;
+      --body: #262626;
+      --muted: #525252;
+      --rule: #E2E5EA;
+      --breaking: #D90429;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 32px 84px;
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--ink);
+      padding: 16px 0 14px;
+      margin-bottom: 40px;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #0A0C10;
+    }
+
+    .poster.g1{background:linear-gradient(160deg,#1b2a41,#0A0C10)}.poster.g2{background:linear-gradient(160deg,#3a1c1c,#0A0C10)}.poster.g3{background:linear-gradient(160deg,#14332b,#0A0C10)}.poster.g4{background:linear-gradient(160deg,#2b2347,#0A0C10)}.poster.g5{background:linear-gradient(160deg,#3b2f14,#0A0C10)}.poster.g6{background:linear-gradient(160deg,#10333f,#0A0C10)}
+    .poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story-link:hover .poster img { transform: scale(1.03); }
+
+    .poster-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 82% 62% at 14% 16%,
+        rgba(0, 0, 0, 0.44) 0%,
+        rgba(0, 0, 0, 0.14) 55%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .poster-top {
+      position: absolute;
+      top: 6.5%;
+      left: 6%;
+      right: 16%;
+      z-index: 2;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .kicker-breaking { background: var(--breaking); color: #FFFFFF; }
+    .kicker-normal { background: #0A0A0A; color: #FFFFFF; }
+
+    .poster-headline {
+      margin: 0;
+      color: #FFFFFF;
+      font-size: clamp(23px, 2.5vw, 32px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.36);
+    }
+
+    .poster-brand {
+      position: absolute;
+      right: 5.5%;
+      bottom: 4.5%;
+      z-index: 2;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .split-row.closing {
+      padding-top: 44px;
+      padding-bottom: 24px;
+      margin-bottom: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .split-index {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .split-index.breaking { color: var(--breaking); }
+
+    .split-copy-box {
+      border-left: 3px solid var(--ink);
+      padding-left: 22px;
+    }
+
+    .split-copy-box.breaking { border-left-color: var(--breaking); }
+
+    .pure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 44px;
+      row-gap: 44px;
+      margin-bottom: 44px;
+    }
+
+    .pure-entry {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .pure-body {
+      padding-top: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .story-copy {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--body);
+    }
+
+    .story-foot {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .story-source { font-weight: 600; color: var(--muted); }
+    .story-cta { font-weight: 700; color: var(--ink); }
+    .story-link:hover .story-cta { text-decoration: underline; text-underline-offset: 3px; }
+
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -14px 0 34px; font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+    .topnav a { color: var(--muted); text-decoration: none; }
+    .topnav a:hover { color: var(--ink); }
+    .topic { margin-bottom: 20px; scroll-margin-top: 16px; }
+    .topic-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 22px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .topic-head.breaking { border-bottom-color: var(--breaking); color: var(--breaking); }
+    .head-note { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+    @media (max-width: 767px) {
+      .shell { padding: 0 0 56px; }
+      .masthead { padding: 16px 20px 14px; margin-bottom: 0; }
+      .split-row, .split-row.closing {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 0 28px;
+        margin-bottom: 0;
+        border-top: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .split-right, .pure-body { padding: 18px 20px 0; }
+      .split-index { display: none; }
+      .split-copy-box { border-left: 0; padding-left: 0; }
+      .pure-grid { grid-template-columns: 1fr; row-gap: 0; margin-bottom: 0; }
+      .pure-entry { padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+      .poster-headline { font-size: 27px; }
+      .topnav { margin: 16px 20px 24px; }
+      .topic { margin-top: 28px; margin-bottom: 0; }
+      .topic-head { margin: 0 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell"><header class="masthead"><h1>Tuesday, 15 December 2026</h1></header>
+<nav class="topnav"><a href="#breaking">Breaking</a><a href="#business">Business</a><a href="#markets">Markets</a><a href="#economics">Economics</a><a href="#geopolitics">Geopolitics</a><a href="#politics">Politics</a><a href="#tech">Tech</a><a href="#investing-finance">Investing &amp; Finance</a><a href="#digital-marketing">Digital Marketing</a></nav>
+<section class="topic" id="breaking"><h2 class="topic-head breaking">Breaking</h2><a class="story-link split-row" href="https://www.thehindu.com/news/national/west-bengal/west-bengal-asansol-coal-mine-explosion-workers-trapped-rescue-operations-live-updates-december-15-2026/article71816419.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">Bengal mine explosion LIVE updates: 57 feared trapped after 24 hours; rescuers battle toxic gases</h2></div><span class="poster-brand">The Hindu</span></div><div class="split-right"><div class="split-index breaking">01 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">The presence of toxic and flammable gases inside the mine has hampered the operation, making it difficult for rescue personnel to reach the people trapped inside.</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a><a class="story-link split-row" href="https://www.thehindu.com/news/national/kerala/24-year-old-man-dies-after-head-gets-trapped-in-lift-at-shop-in-keralams-kollam/article71816579.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://th-i.thgim.com/public/news/national/kerala/ebsfzi/article71816603.ece/alternates/LANDSCAPE_1200/LIFT_NOT_WORKING.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">24-year-old man dies after head gets trapped in lift at shop in Keralam’s Kollam</h2></div><span class="poster-brand">The Hindu</span></div><div class="split-right"><div class="split-index breaking">02 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">After loading goods into service lift, Vivek entered it. He apparently put his head out of lift to check if it had reached the upper floor when his neck got caught in lift frame, police said</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a><a class="story-link split-row" href="https://www.bbc.co.uk/news/videos/c6gqxw2g0gydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/88a7/live/63a7a260-f83d-11f1-a177-cdd300155b36.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">&#x27;Guardian of the Amazon&#x27; - Chief Raoni Metuktire dies aged 94</h2></div><span class="poster-brand">BBC News</span></div><div class="split-right"><div class="split-index breaking">03 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">The prominent Brazilian Indigenous leader first took his Amazon advocacy to the world when he toured with Sting in the 1980s.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a></section>
+<section class="topic" id="business"><h2 class="topic-head"><span>Business</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindubusinessline.com/markets/sebi-proposes-freezing-debit-transactions-in-demat-accounts-inactive-for-five-years/article71816529.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://bl-i.thgim.com/public/todays-paper/tp-markets/ixe4y9/article70336540.ece/alternates/LANDSCAPE_1200/Will-Gen-Z-of-sGF6F7UB4K.4.jpg.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Business · India</span><h2 class="poster-headline">SEBI proposes freezing debit transactions in demat accounts inactive for five years</h2></div><span class="poster-brand">The Hindu BusinessLine</span></div><div class="pure-body"><p class="story-copy">Regulator proposes closing zero-balance accounts after seven years and aligning dormancy norms for demat and trading accounts</p><div class="story-foot"><span class="story-source">The Hindu BusinessLine &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/917f/live/339ca9a0-f83b-11f1-aa6e-fb4b04ba0b85.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Business · Global</span><h2 class="poster-headline">US signs trade deals with Vietnam and India at G20</h2></div><span class="poster-brand">BBC News</span></div><div class="pure-body"><p class="story-copy">Trump says the agreements would lower tariffs on US exports and boost American agriculture, defence and aerospace.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="markets"><h2 class="topic-head"><span>Markets</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/markets/stocks/news/ivalue-to-tac-infosec-7-cybersecurity-stocks-to-track-in-2027-as-ai-threats-fuel-up-to-58-rally/slideshow/136746288.cms" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://img.etimg.com/photo/msid-136746161,imgsize-2180.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Markets · India</span><h2 class="poster-headline">iValue to TAC Infosec: 7 cybersecurity stocks to track in 2027 as AI threats fuel up to 58% rally</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">Cybersecurity stocks rallied in December as investors reacted to AI-driven attacks and demand for quantum-resistant encryption.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html" target="_blank" rel="noopener noreferrer"><div class="poster g3"><img src="https://image.cnbcfm.com/api/v1/image/108224218-17628747112019-05-30t045252z_1190246376_rc15eefff780_rtrmadp_0_usa-trade-china-rareearth.jpeg?v=1762874765&amp;w=1920&amp;h=1080" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Markets · Global</span><h2 class="poster-headline">China&#x27;s economy shows continued weakness in November as key economic indicators disappoint</h2></div><span class="poster-brand">CNBC</span></div><div class="pure-body"><p class="story-copy">China&#x27;s investment slump continued in November, with key economic indicators faring worse than expected in the world&#x27;s second largest economy.</p><div class="story-foot"><span class="story-source">CNBC &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="economics"><h2 class="topic-head"><span>Economics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/news/economy/foreign-trade/chronology-of-events-leading-to-substantial-conclusion-of-india-us-interim-trade-pact/articleshow/136745995.cms" target="_blank" rel="noopener noreferrer"><div class="poster g3"><img src="https://img.etimg.com/photo/msid-136745995,imgsize-141292.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Economics · India</span><h2 class="poster-headline">India-US trade pact: Key milestones leading to its conclusion</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">India and the United States announced the substantial conclusion of an interim bilateral trade agreement on December 14. Talks began in 2025 after leaders set a goal to double bilateral trade to $500 billion by 2030.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.theguardian.com/environment/2026/dec/14/what-makes-people-happy-research" target="_blank" rel="noopener noreferrer"><div class="poster g4"><img src="https://i.guim.co.uk/img/media/8a5473f5c1bf0b010523a0b1cc6a9ed32a120304/947_0_5192_4154/master/5192.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=e2a5b68c78df9df7315fd70b0326bc19" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Economics · Global</span><h2 class="poster-headline">What really makes people happy? After analysing 1m data points, these researchers think they know</h2></div><span class="poster-brand">The Guardian</span></div><div class="pure-body"><p class="story-copy">By prioritising human needs rather than economic growth, countries can increase wellbeing, Lausanne team say Lea Tamberg was 19 when she read The Limits to Growth, a seminal 1972 report by the Club of Rome thinktank that found…</p><div class="story-foot"><span class="story-source">The Guardian &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="geopolitics"><h2 class="topic-head"><span>Geopolitics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindu.com/sci-tech/technology/nvidia-is-turning-into-an-ai-landlord-will-its-customers-pay-the-price/article71816553.ece" target="_blank" rel="noopener noreferrer"><div class="poster g4"><img src="https://th-i.thgim.com/public/incoming/qnxbvr/article71816545.ece/alternates/LANDSCAPE_1200/2026-12-12T100015Z_1382195287_RC2038ASEXUO_RTRMADP_3_NVIDIA-CEO-ALICE.JPG" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Geopolitics · India</span><h2 class="poster-headline">Nvidia is turning into an AI landlord. Will its customers pay the price?</h2></div><span class="poster-brand">The Hindu</span></div><div class="pure-body"><p class="story-copy">Nvidia is shifting its business model to supply complete computer systems to regional cloud providers, retaining ownership and implementing stricter controls due to export control concerns</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g5"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/12cc/live/a45be200-f83b-11f1-aa6e-fb4b04ba0b85.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Geopolitics · Global</span><h2 class="poster-headline">Trump says &#x27;it takes two to tango&#x27; to end war in Ukraine after Putin addresses G20</h2></div><span class="poster-brand">BBC News</span></div><div class="pure-body"><p class="story-copy">Tuesday is the final day of talks in Miami before the G20 presidency is handed to the UK for next year&#x27;s event.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="politics"><h2 class="topic-head"><span>Politics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindu.com/news/national/sc-slams-tamil-nadu-pollution-board-orders-immediate-closure-of-198-tanneries-polluting-palar-river/article71813836.ece" target="_blank" rel="noopener noreferrer"><div class="poster g5"><img src="https://th-i.thgim.com/public/incoming/gz2eky/article71813951.ece/alternates/LANDSCAPE_1200/9712_12_7_2025_16_33_51_1__DSC9878.JPG" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Politics · India</span><h2 class="poster-headline">Supreme Court slams Tamil Nadu pollution board, orders immediate closure of 198 tanneries polluting Palar river</h2></div><span class="poster-brand">The Hindu</span></div><div class="pure-body"><p class="story-copy">We regret to observe that the Board has failed in its statutory as well as constitutional duty to protect the environment, says the Bench</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates" target="_blank" rel="noopener noreferrer"><div class="poster g6"><img src="https://i.guim.co.uk/img/media/dae90b724e11b2cb4a3fcca2c3ca329135fb6014/1033_182_6452_5164/master/6452.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=af10522bcae9b7486438fb114737e4e2" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Politics · Global</span><h2 class="poster-headline">‘We are devastated’: Texas plaintiffs in Ten Commandments in schools case condemn US supreme court decision – as it happened</h2></div><span class="poster-brand">The Guardian</span></div><div class="pure-body"><p class="story-copy">This live blog is now closed. For the latest, read our full report: US supreme court won’t hear case on Ten Commandments in public schools Sign up for the Breaking News US email Ivanka Trump , Donald Trump’s eldest daughter, said…</p><div class="story-foot"><span class="story-source">The Guardian &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="tech"><h2 class="topic-head"><span>Tech</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/tech/artificial-intelligence/australian-regulators-urge-financial-firms-to-bolster-cyber-defences-as-attacks-mount/articleshow/136746913.cms" target="_blank" rel="noopener noreferrer"><div class="poster g6"><img src="https://img.etimg.com/photo/msid-136746913,imgsize-14220.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Tech · India</span><h2 class="poster-headline">Australian regulators urge financial firms to bolster cyber defences as attacks mount</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">The council said it would prioritise engagement with financial institutions on system-wide resilience and crisis preparedness, beginning with discussions among senior executives at major financial firms focused on cybersecurity.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://techcrunch.com/wp-content/uploads/2026/04/dollar-signs-data-center.png?w=1024" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Tech · Global</span><h2 class="poster-headline">Oracle said it immediately sold Microsoft’s abandoned GPUs</h2></div><span class="poster-brand">TechCrunch</span></div><div class="pure-body"><p class="story-copy">Oracle confirmed on Monday that Microsoft wound down a large contract to use Oracle&#x27;s cloud. But the database giant says it had the last, profitable laugh.</p><div class="story-foot"><span class="story-source">TechCrunch &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="investing-finance"><h2 class="topic-head"><span>Investing &amp; Finance</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/wealth/legal/will/property-document-forgery-6-ways-fraudsters-can-steal-your-land-or-house-in-india/slideshow/136746352.cms" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://img.etimg.com/photo/msid-136746339,imgsize-138184.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Investing &amp; Finance · India</span><h2 class="poster-headline">Property document forgery: 6 ways fraudsters can steal your land or house in India</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy"></p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.cnbc.com/2026/12/12/kalshi-block-trades-sports-contracts.html" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://image.cnbcfm.com/api/v1/image/108566151-1796717975668-gettyimages-2302800152-PREDICTION_MARKETS_MIDTERMS.jpeg?v=1796717996&amp;w=1920&amp;h=1080" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Investing &amp; Finance · Global</span><h2 class="poster-headline">From sports combos to election contracts, here’s where Kalshi’s big block trades happen</h2></div><span class="poster-brand">CNBC</span></div><div class="pure-body"><p class="story-copy">CNBC analysis finds a large concentration of Kalshi block trades involved sports contracts as institutions use the platform to hedge event-specific risks.</p><div class="story-foot"><span class="story-source">CNBC &middot; Dec 12, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="digital-marketing"><h2 class="topic-head"><span>Digital Marketing</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://ppc.land/googles-ai-names-chick-fil-a-in-six-countries-that-have-none/" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://ppc.land/content/images/2026/12/google-ai-mode-overviews-unavailable-brands-10-country-study-globe-of-phantom-pins.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Digital Marketing · Global</span><h2 class="poster-headline">Google&#x27;s AI names Chick-fil-A in six countries that have none</h2></div><span class="poster-brand">PPC Land</span></div><div class="pure-body"><p class="story-copy">About 1 in 17 Google AI answers outside the US named brands shoppers cannot use locally, a 10-market test found. ChatGPT: 0.2%. Whose data built those answers?</p><div class="story-foot"><span class="story-source">PPC Land &middot; Dec 15, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+</main></body></html>
