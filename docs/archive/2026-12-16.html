@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brief · Wednesday, 16 December 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #0A0A0A;
+      --body: #262626;
+      --muted: #525252;
+      --rule: #E2E5EA;
+      --breaking: #D90429;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 32px 84px;
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--ink);
+      padding: 16px 0 14px;
+      margin-bottom: 40px;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #0A0C10;
+    }
+
+    .poster.g1{background:linear-gradient(160deg,#1b2a41,#0A0C10)}.poster.g2{background:linear-gradient(160deg,#3a1c1c,#0A0C10)}.poster.g3{background:linear-gradient(160deg,#14332b,#0A0C10)}.poster.g4{background:linear-gradient(160deg,#2b2347,#0A0C10)}.poster.g5{background:linear-gradient(160deg,#3b2f14,#0A0C10)}.poster.g6{background:linear-gradient(160deg,#10333f,#0A0C10)}
+    .poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story-link:hover .poster img { transform: scale(1.03); }
+
+    .poster-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 82% 62% at 14% 16%,
+        rgba(0, 0, 0, 0.44) 0%,
+        rgba(0, 0, 0, 0.14) 55%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .poster-top {
+      position: absolute;
+      top: 6.5%;
+      left: 6%;
+      right: 16%;
+      z-index: 2;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .kicker-breaking { background: var(--breaking); color: #FFFFFF; }
+    .kicker-normal { background: #0A0A0A; color: #FFFFFF; }
+
+    .poster-headline {
+      margin: 0;
+      color: #FFFFFF;
+      font-size: clamp(23px, 2.5vw, 32px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.36);
+    }
+
+    .poster-brand {
+      position: absolute;
+      right: 5.5%;
+      bottom: 4.5%;
+      z-index: 2;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .split-row.closing {
+      padding-top: 44px;
+      padding-bottom: 24px;
+      margin-bottom: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .split-index {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .split-index.breaking { color: var(--breaking); }
+
+    .split-copy-box {
+      border-left: 3px solid var(--ink);
+      padding-left: 22px;
+    }
+
+    .split-copy-box.breaking { border-left-color: var(--breaking); }
+
+    .pure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 44px;
+      row-gap: 44px;
+      margin-bottom: 44px;
+    }
+
+    .pure-entry {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .pure-body {
+      padding-top: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .story-copy {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--body);
+    }
+
+    .story-foot {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .story-source { font-weight: 600; color: var(--muted); }
+    .story-cta { font-weight: 700; color: var(--ink); }
+    .story-link:hover .story-cta { text-decoration: underline; text-underline-offset: 3px; }
+
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -14px 0 34px; font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+    .topnav a { color: var(--muted); text-decoration: none; }
+    .topnav a:hover { color: var(--ink); }
+    .topic { margin-bottom: 20px; scroll-margin-top: 16px; }
+    .topic-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 22px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .topic-head.breaking { border-bottom-color: var(--breaking); color: var(--breaking); }
+    .head-note { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+    @media (max-width: 767px) {
+      .shell { padding: 0 0 56px; }
+      .masthead { padding: 16px 20px 14px; margin-bottom: 0; }
+      .split-row, .split-row.closing {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 0 28px;
+        margin-bottom: 0;
+        border-top: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .split-right, .pure-body { padding: 18px 20px 0; }
+      .split-index { display: none; }
+      .split-copy-box { border-left: 0; padding-left: 0; }
+      .pure-grid { grid-template-columns: 1fr; row-gap: 0; margin-bottom: 0; }
+      .pure-entry { padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+      .poster-headline { font-size: 27px; }
+      .topnav { margin: 16px 20px 24px; }
+      .topic { margin-top: 28px; margin-bottom: 0; }
+      .topic-head { margin: 0 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell"><header class="masthead"><h1>Wednesday, 16 December 2026</h1></header>
+<nav class="topnav"><a href="#breaking">Breaking</a><a href="#business">Business</a><a href="#markets">Markets</a><a href="#economics">Economics</a><a href="#geopolitics">Geopolitics</a><a href="#politics">Politics</a><a href="#tech">Tech</a><a href="#investing-finance">Investing &amp; Finance</a><a href="#digital-marketing">Digital Marketing</a></nav>
+<section class="topic" id="breaking"><h2 class="topic-head breaking">Breaking</h2><a class="story-link split-row" href="https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-explosion-asansol-blast-rescue-operations-death-toll-live-updates-december-16-2026/article71820747.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">Bengal mine explosion LIVE updates: Toll rises to eight as seven bodies recovered so far; Army, Australian teams to join rescue operations</h2></div><span class="poster-brand">The Hindu</span></div><div class="split-right"><div class="split-index breaking">01 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">Bodies taken to Bardhaman Medical College for identification and post-mortem examinations</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a></section>
+<section class="topic" id="business"><h2 class="topic-head"><span>Business</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindubusinessline.com/companies/who-prequalifies-novo-nordisks-semaglutide-paving-way-for-wider-access-to-diabetes-treatment/article71820927.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://bl-i.thgim.com/public/incoming/4rufgv/article71820925.ece/alternates/LANDSCAPE_1200/2026-11-14T170007Z_1127693022_RC2XOMAQ1Z1B_RTRMADP_3_NOVO-OBESITY-WEGOVY-PILL.JPG" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Business · India</span><h2 class="poster-headline">WHO prequalifies Novo Nordisk’s semaglutide, paving way for wider access to diabetes treatment</h2></div><span class="poster-brand">The Hindu BusinessLine</span></div><div class="pure-body"><p class="story-copy">The World Health Organization’s decision builds on its earlier recognition of GLP-1 medicines for specific high-risk groups with diabetes.</p><div class="story-foot"><span class="story-source">The Hindu BusinessLine &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f359/live/ee38cbf0-f8fd-11f1-ad60-719e4f161e76.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Business · Global</span><h2 class="poster-headline">Kourtney Kardashian Barker&#x27;s Lemme supplement brand sold in reported $1bn deal</h2></div><span class="poster-brand">BBC News</span></div><div class="pure-body"><p class="story-copy">Lemme, which was co-founded by the reality star four years ago, produces wellness and dietary supplements for women.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="markets"><h2 class="topic-head"><span>Markets</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/markets/stocks/news/acme-solar-holdings-among-5-stocks-that-dropped-below-their-vwaps/slideshow/136777177.cms" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://img.etimg.com/photo/msid-136777139,imgsize-385654.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Markets · India</span><h2 class="poster-headline">Acme Solar Holdings among 5 stocks that dropped below their VWAPs</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">​VWAP represents a stock’s average traded price during the day, weighted by volume. A close below VWAP indicates that the stock ended the session below its volume-weighted average price.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html" target="_blank" rel="noopener noreferrer"><div class="poster g3"><img src="https://image.cnbcfm.com/api/v1/image/106704024-1600225879475-GettyImages-1227930602_1.jpg?v=1729121246&amp;w=1920&amp;h=1080" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Markets · Global</span><h2 class="poster-headline">Japan exports growth in November sharply misses estimates, imports overshoot expectations</h2></div><span class="poster-brand">CNBC</span></div><div class="pure-body"><p class="story-copy">Japan&#x27;s exports in November grew at their slowest pace since February at 11.5%, missing market expectations.</p><div class="story-foot"><span class="story-source">CNBC &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="economics"><h2 class="topic-head"><span>Economics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/news/economy/foreign-trade/india-charged-us-a-lot-trumps-tariff-remark-comes-after-india-us-trade-agreement/videoshow/136774801.cms" target="_blank" rel="noopener noreferrer"><div class="poster g3"><img src="https://img.etimg.com/thumb/msid-136774801,width-1200,height-900,overlay-economictimes/news/economy/foreign-trade/india-charged-us-a-lot-trumps-tariff-remark-comes-after-india-us-trade-agreement.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Economics · India</span><h2 class="poster-headline">‘India charged us a lot’: Trump’s tariff remark comes after India-US trade agreement</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy"></p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.theguardian.com/technology/2026/dec/16/ai-hacking-australia-cyber-attacks-explained" target="_blank" rel="noopener noreferrer"><div class="poster g4"><img src="https://i.guim.co.uk/img/media/b40083c28deaf2b1102445d1d3b6f36890836cf8/837_0_6880_5504/master/6880.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=7dbcafe118c38e3bbbf108e449ff57ae" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Economics · Global</span><h2 class="poster-headline">As aggressive AI tech threatens to hack global systems, is the worst yet to come – and can we stop it?</h2></div><span class="poster-brand">The Guardian</span></div><div class="pure-body"><p class="story-copy">While dozens of Australian companies have suffered cyber-attacks, developing threats to encryption technology could pose an even bigger risk Get our breaking news email , free app or daily news podcast The unprecedented scale of…</p><div class="story-foot"><span class="story-source">The Guardian &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="geopolitics"><h2 class="topic-head"><span>Geopolitics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindu.com/news/international/inter-view-with-professor-peter-jones-carney-is-a-realist-he-sees-india-valuable/article71820857.ece" target="_blank" rel="noopener noreferrer"><div class="poster g4"><img src="https://th-i.thgim.com/public/news/national/sso1mq/article71820890.ece/alternates/LANDSCAPE_1200/Peter%20Jones_Ottawa%20Dialogue_08-2024_V4.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Geopolitics · India</span><h2 class="poster-headline">‘Carney is a realist, he sees India valuable’</h2></div><span class="poster-brand">The Hindu</span></div><div class="pure-body"><p class="story-copy">Peter Jones, a professor in the Graduate School of Public and International Affairs, University of Ottawa talks on changes in Canada’s foreign policy under Prime Minister Mark Carney and how he views India</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g5"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2c68/live/891c5390-f8da-11f1-8709-8773894d26e4.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Geopolitics · Global</span><h2 class="poster-headline">Trump closes G20 summit saying Putin wants a deal, but Zelensky does not</h2></div><span class="poster-brand">BBC News</span></div><div class="pure-body"><p class="story-copy">The two-day summit hosted at Trump&#x27;s golf resort in Miami ends with the war in Ukraine dominating discussions, while yielding little progress on AI regulation.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="politics"><h2 class="topic-head"><span>Politics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindu.com/sci-tech/science/gaganyaan-isro-conducts-new-test-to-validate-design-of-main-parachute/article71819784.ece" target="_blank" rel="noopener noreferrer"><div class="poster g5"><img src="https://th-i.thgim.com/public/incoming/y7m6yw/article71820901.ece/alternates/LANDSCAPE_1200/2025-02-13T115710Z_688319326_RC2PHAA18SVW_RTRMADP_3_INDIA-SPACE.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Politics · India</span><h2 class="poster-headline">Gaganyaan: ISRO conducts new test to validate design of main parachute</h2></div><span class="poster-brand">The Hindu</span></div><div class="pure-body"><p class="story-copy">The space agency said that the test conducted in Sheopur, Madhya Pradesh, was the first time that a two-stage reefing configuration was introduced in a parachute system in India</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.theguardian.com/sport/2026/dec/15/us-house-passes-sweeping-overhaul-college-sports" target="_blank" rel="noopener noreferrer"><div class="poster g6"><img src="https://i.guim.co.uk/img/media/bb975e98c4e8b422e550ffa564be9d6d4156fd89/2_0_4583_3667/master/4583.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=baa72794979521f44be8e622f96452b4" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Politics · Global</span><h2 class="poster-headline">US House passes college sports bill capping international athletes at 20%</h2></div><span class="poster-brand">The Guardian</span></div><div class="pure-body"><p class="story-copy">Revised bill clears House by 218-205 vote on Tuesday Roster limits could have major impact on college hockey Senate faces tight deadline to approve amended bill The US House ⁠of Representatives passed a revised version of a…</p><div class="story-foot"><span class="story-source">The Guardian &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="tech"><h2 class="topic-head"><span>Tech</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/tech/technology/australia-says-big-tech-failing-to-tackle-ai-generated-child-sexual-abuse-material/articleshow/136776899.cms" target="_blank" rel="noopener noreferrer"><div class="poster g6"><img src="https://img.etimg.com/photo/msid-136776899,imgsize-50634.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Tech · India</span><h2 class="poster-headline">Australia says Big Tech failing to tackle AI-generated child sexual abuse material</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">Commissioner Julie Inman Grant said the findings of the report, which tracked Apple, Discord, Google, Meta, Microsoft, Snap and WhatsApp, were &quot;deeply concerning&quot;.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Tech · Global</span><h2 class="poster-headline">Meta brings Muse to India after forcing Instinct off WhatsApp</h2></div><span class="poster-brand">TechCrunch</span></div><div class="pure-body"><p class="story-copy">Muse app will be available only on iOS in India at launch</p><div class="story-foot"><span class="story-source">TechCrunch &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="investing-finance"><h2 class="topic-head"><span>Investing &amp; Finance</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/wealth/plan/micro-retirement-meaning-cost-planning-career-breaks/slideshow/136777088.cms" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://img.etimg.com/photo/msid-136777049,imgsize-62792.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Investing &amp; Finance · India</span><h2 class="poster-headline">Micro-retirement: Why people are taking career breaks before 60 &amp; 5 things to check before you go for it</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">What is micro-retirement? See why people are taking planned career breaks, what they cost, the risks involved and how to prepare.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://image.cnbcfm.com/api/v1/image/108146289-1747336602924-gettyimages-1312540542-_dsc9048.jpeg?v=1759487794&amp;w=1920&amp;h=1080" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Investing &amp; Finance · Global</span><h2 class="poster-headline">Coinbase launches stock perpetual futures for U.S. customers in push toward round-the-clock trading</h2></div><span class="poster-brand">CNBC</span></div><div class="pure-body"><p class="story-copy">The platform has listed perpetual futures on 55 stocks, including JPMorgan, McDonald&#x27;s, Berkshire Hathaway, Nvidia and Apple.</p><div class="story-foot"><span class="story-source">CNBC &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="digital-marketing"><h2 class="topic-head"><span>Digital Marketing</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://ppc.land/germanys-16-states-face-losing-data-protection-oversight-of-companies/" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://ppc.land/content/images/2026/12/germany-bfdi-data-protection-centralisation-switchboard-single-socket.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Digital Marketing · Global</span><h2 class="poster-headline">Germany&#x27;s 16 states face losing data protection oversight of companies</h2></div><span class="poster-brand">PPC Land</span></div><div class="pure-body"><p class="story-copy">Business supervision would move to the federal commissioner. State regulators say that needs 900 posts, not 430. A bill is due by end-2027, funding unresolved.</p><div class="story-foot"><span class="story-source">PPC Land &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+</main></body></html>
