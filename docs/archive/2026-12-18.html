@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brief · Friday, 18 December 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #0A0A0A;
+      --body: #262626;
+      --muted: #525252;
+      --rule: #E2E5EA;
+      --breaking: #D90429;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 32px 84px;
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--ink);
+      padding: 16px 0 14px;
+      margin-bottom: 40px;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #0A0C10;
+    }
+
+    .poster.g1{background:linear-gradient(160deg,#1b2a41,#0A0C10)}.poster.g2{background:linear-gradient(160deg,#3a1c1c,#0A0C10)}.poster.g3{background:linear-gradient(160deg,#14332b,#0A0C10)}.poster.g4{background:linear-gradient(160deg,#2b2347,#0A0C10)}.poster.g5{background:linear-gradient(160deg,#3b2f14,#0A0C10)}.poster.g6{background:linear-gradient(160deg,#10333f,#0A0C10)}
+    .poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story-link:hover .poster img { transform: scale(1.03); }
+
+    .poster-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 82% 62% at 14% 16%,
+        rgba(0, 0, 0, 0.44) 0%,
+        rgba(0, 0, 0, 0.14) 55%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .poster-top {
+      position: absolute;
+      top: 6.5%;
+      left: 6%;
+      right: 16%;
+      z-index: 2;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .kicker-breaking { background: var(--breaking); color: #FFFFFF; }
+    .kicker-normal { background: #0A0A0A; color: #FFFFFF; }
+
+    .poster-headline {
+      margin: 0;
+      color: #FFFFFF;
+      font-size: clamp(23px, 2.5vw, 32px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.36);
+    }
+
+    .poster-brand {
+      position: absolute;
+      right: 5.5%;
+      bottom: 4.5%;
+      z-index: 2;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .split-row.closing {
+      padding-top: 44px;
+      padding-bottom: 24px;
+      margin-bottom: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .split-index {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .split-index.breaking { color: var(--breaking); }
+
+    .split-copy-box {
+      border-left: 3px solid var(--ink);
+      padding-left: 22px;
+    }
+
+    .split-copy-box.breaking { border-left-color: var(--breaking); }
+
+    .pure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 44px;
+      row-gap: 44px;
+      margin-bottom: 44px;
+    }
+
+    .pure-entry {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .pure-body {
+      padding-top: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .story-copy {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--body);
+    }
+
+    .story-foot {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .story-source { font-weight: 600; color: var(--muted); }
+    .story-cta { font-weight: 700; color: var(--ink); }
+    .story-link:hover .story-cta { text-decoration: underline; text-underline-offset: 3px; }
+
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -14px 0 34px; font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+    .topnav a { color: var(--muted); text-decoration: none; }
+    .topnav a:hover { color: var(--ink); }
+    .topic { margin-bottom: 20px; scroll-margin-top: 16px; }
+    .topic-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 22px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .topic-head.breaking { border-bottom-color: var(--breaking); color: var(--breaking); }
+    .head-note { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+    @media (max-width: 767px) {
+      .shell { padding: 0 0 56px; }
+      .masthead { padding: 16px 20px 14px; margin-bottom: 0; }
+      .split-row, .split-row.closing {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 0 28px;
+        margin-bottom: 0;
+        border-top: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .split-right, .pure-body { padding: 18px 20px 0; }
+      .split-index { display: none; }
+      .split-copy-box { border-left: 0; padding-left: 0; }
+      .pure-grid { grid-template-columns: 1fr; row-gap: 0; margin-bottom: 0; }
+      .pure-entry { padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+      .poster-headline { font-size: 27px; }
+      .topnav { margin: 16px 20px 24px; }
+      .topic { margin-top: 28px; margin-bottom: 0; }
+      .topic-head { margin: 0 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell"><header class="masthead"><h1>Friday, 18 December 2026</h1></header>
+<nav class="topnav"><a href="#breaking">Breaking</a><a href="#business">Business</a><a href="#markets">Markets</a><a href="#economics">Economics</a><a href="#geopolitics">Geopolitics</a><a href="#politics">Politics</a><a href="#tech">Tech</a><a href="#investing-finance">Investing &amp; Finance</a><a href="#digital-marketing">Digital Marketing</a></nav>
+<section class="topic" id="breaking"><h2 class="topic-head breaking">Breaking</h2><a class="story-link split-row" href="https://www.bbc.co.uk/iplayer/episodes/m0033nbk/watch/p0prz4yh?at_mid=Mnkk9JFNu4&amp;at_campaign=BBC_Trailer_The_Baddies&amp;at_medium=display_ad&amp;at_campaign_type=owned&amp;at_nation=NET&amp;at_audience_id=SS&amp;at_product=iplayer&amp;at_brand=m0033nbk&amp;at_ptr_name=bbc&amp;at_ptr_type=media&amp;at_format=image&amp;at_objective=consumption&amp;at_link_title=BBC_Trailer_The_Baddies&amp;at_bbc_team=BBC" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/506c/live/e4fce9c0-f341-11f1-99a1-253766e7ad8b.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">A fairy-tale comedy about a troll, a ghost and a witch</h2></div><span class="poster-brand">BBC News</span></div><div class="split-right"><div class="split-index breaking">01 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">A fairy-tale comedy about triumphing over the worst baddies around.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 25, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a><a class="story-link split-row" href="https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-explosion-asansol-blast-rescue-operations-rising-death-toll-live-updates-december-18-2026/article71829643.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">Bengal mine explosion LIVE updates: PM Modi holds meeting with top officials</h2></div><span class="poster-brand">The Hindu</span></div><div class="split-right"><div class="split-index breaking">02 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">Bodies of 18 miners located, toll goes up to 36 as search and rescue operations continue</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a><a class="story-link split-row" href="https://www.thehindu.com/news/national/west-bengal/asansol-coal-mine-blast-death-toll-workers-trapped-rescue-operations-bengal/article71821337.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://th-i.thgim.com/public/incoming/7v5xvl/article71820914.ece/alternates/LANDSCAPE_1200/PTI12_16_2026_000027B.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">Asansol coal mine blast and rescue: Day-by-day update</h2></div><span class="poster-brand">The Hindu</span></div><div class="split-right"><div class="split-index breaking">03 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">Death toll climbs to 36 on Day 5 as rescue efforts continue at Chinakuri No. 3 coal mine in Asansol after a methane explosion, with teams from multiple agencies and growing family distress</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a></section>
+<section class="topic" id="business"><h2 class="topic-head"><span>Business</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-18th-december-2026/article71829641.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://bl-i.thgim.com/public/incoming/bxb7e7/article71276756.ece/alternates/LANDSCAPE_1200/iStock-1035988708.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Business · India</span><h2 class="poster-headline">Sensex today | Stock Market Live Updates: Sensex declined to 83,259.55; Nifty 50 sheds 58.15 points</h2></div><span class="poster-brand">The Hindu BusinessLine</span></div><div class="pure-body"><p class="story-copy">Sensex, Nifty, Share Prices Live: Sensex declined 327.00 pts or 0.39% to 83,259.55 by 9.16 am after opening at 83,694.27 from the previous close of 83,586.55. Nifty 50 shed 58.15 pts or 0.23% to 25,602.10.</p><div class="story-foot"><span class="story-source">The Hindu BusinessLine &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1bc7/live/62559d30-fa7d-11f1-b074-9b5124c6ac0e.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Business · Global</span><h2 class="poster-headline">Crypto thefts soar past $9bn to new high, researchers say</h2></div><span class="poster-brand">BBC News</span></div><div class="pure-body"><p class="story-copy">A large part was linked to an unprecedented $6.3bn heist on the Binance exchange.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="markets"><h2 class="topic-head"><span>Markets</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-5-stocks-closed-above-their-200-dmas/slideshow/136838234.cms" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://img.etimg.com/photo/msid-136838211,imgsize-84495.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Markets · India</span><h2 class="poster-headline">Positive Breakout: These 5 stocks closed above their 200-DMAs</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">Five Nifty500 stocks gained over 1% and closed above their 200-day moving averages on December 17, according to StockEdge&#x27;s technical scan.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html" target="_blank" rel="noopener noreferrer"><div class="poster g3"><img src="https://image.cnbcfm.com/api/v1/image/108351545-1787149017645-gettyimages-2287694998-JAPAN_BOJ.jpeg?v=1793330515&amp;w=1920&amp;h=1080" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Markets · Global</span><h2 class="poster-headline">Japan raises rates to fresh 31-year high as core inflation surges to highest in a year</h2></div><span class="poster-brand">CNBC</span></div><div class="pure-body"><p class="story-copy">Headline inflation climbed to 2.5% from 2.3%, while the so called &quot;core-core&quot; inflation metric — which excludes fresh food and energy — held steady at 2.2%.</p><div class="story-foot"><span class="story-source">CNBC &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="economics"><h2 class="topic-head"><span>Economics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/news/economy/infrastructure/third-vande-bharat-for-kashmir-train-crosses-chenab-bridge-ahead-of-flag-off/videoshow/136838780.cms" target="_blank" rel="noopener noreferrer"><div class="poster g3"><img src="https://img.etimg.com/thumb/msid-136838780,width-1200,height-900,overlay-economictimes/news/economy/infrastructure/third-vande-bharat-for-kashmir-train-crosses-chenab-bridge-ahead-of-flag-off.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Economics · India</span><h2 class="poster-headline">Third Vande Bharat for Kashmir! Train crosses Chenab Bridge ahead of flag-off</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy"></p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.theguardian.com/politics/2026/dec/17/how-will-andy-burnham-pay-for-his-10-year-plan-for-britain" target="_blank" rel="noopener noreferrer"><div class="poster g4"><img src="https://i.guim.co.uk/img/media/d38592536ff7397014b60593eb61a391ee00b408/469_114_3163_2530/master/3163.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=365cef738ff9820c953ac3f8e0cd630f" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Economics · Global</span><h2 class="poster-headline">How will Andy Burnham pay for his 10-year plan for Britain?</h2></div><span class="poster-brand">The Guardian</span></div><div class="pure-body"><p class="story-copy">While the PM has costed some measures, such as increasing council house building, headroom for higher public spending is very limited Continue reading...</p><div class="story-foot"><span class="story-source">The Guardian &middot; Dec 17, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="geopolitics"><h2 class="topic-head"><span>Geopolitics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindu.com/news/international/deciphering-what-might-be-in-new-round-of-epstein-files-no-easy-task/article71828813.ece" target="_blank" rel="noopener noreferrer"><div class="poster g4"><img src="https://th-i.thgim.com/public/incoming/1mz1n7/article71829318.ece/alternates/LANDSCAPE_1200/2025-12-19T110300Z_44934400_RC2KTGA22L95_RTRMADP_3_USA-TRUMP-EPSTEIN.JPG" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Geopolitics · India</span><h2 class="poster-headline">Deciphering what might be in new round of Epstein files no easy task</h2></div><span class="poster-brand">The Hindu</span></div><div class="pure-body"><p class="story-copy">The new law makes it easier for members of Congress, state attorneys general and victims to get access to materials the Justice Department previously failed to make public</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g5"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e299/live/1f44b540-fa45-11f1-9e1b-4d8e13ed65dd.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Geopolitics · Global</span><h2 class="poster-headline">Analysis: Trump faces onslaught from Congress in preview of what&#x27;s to come</h2></div><span class="poster-brand">BBC News</span></div><div class="pure-body"><p class="story-copy">Between a fierce rebuke on a Epstein bill and his commerce secretary being grilled for hours, Trump got a preview of what an adversarial Congress will look like next month, writes the BBC&#x27;s Anthony Zurcher.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="politics"><h2 class="topic-head"><span>Politics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindu.com/news/national/sc-grants-interim-protection-to-journalists-in-scst-act-case-lodged-by-delhi-police/article71828501.ece" target="_blank" rel="noopener noreferrer"><div class="poster g5"><img src="https://th-i.thgim.com/public/incoming/q5bxio/article71828499.ece/alternates/LANDSCAPE_1200/3col_shape_withG0EGULES3.3.jpg.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Politics · India</span><h2 class="poster-headline">SC grants interim protection to journalists in SC/ST Act case lodged by Delhi Police</h2></div><span class="poster-brand">The Hindu</span></div><div class="pure-body"><p class="story-copy"></p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.theguardian.com/us-news/live/2026/dec/17/donald-trump-vote-epstein-files-congress-reaction-howard-lutnick-ai-latest-news-updates" target="_blank" rel="noopener noreferrer"><div class="poster g6"><img src="https://i.guim.co.uk/img/media/16ca5c72db4173fb7b83ae0931ed9ff8c3e9773c/830_0_7200_5760/master/7200.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=32883fb1036903d22e80a238d98658c8" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Politics · Global</span><h2 class="poster-headline">Epstein survivors sue DOJ and Todd Blanche as bill becomes law; Trump doubles down on decision to veto – as it happened</h2></div><span class="poster-brand">The Guardian</span></div><div class="pure-body"><p class="story-copy">This live blog is now closed. Full report: US House and Senate override Trump’s veto of Epstein bill to make it law without his approval Sign up for the Breaking News US email The House debate on overriding Donald Trump ’s…</p><div class="story-foot"><span class="story-source">The Guardian &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="tech"><h2 class="topic-head"><span>Tech</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/tech/technology/five-takeaways-from-us-commerce-chiefs-senate-hearing-on-nvidia-chips/articleshow/136838897.cms" target="_blank" rel="noopener noreferrer"><div class="poster g6"><img src="https://img.etimg.com/photo/msid-136838897,imgsize-4701130.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Tech · India</span><h2 class="poster-headline">Five takeaways from US commerce chief Howard Lutnick&#x27;s Senate hearing on Nvidia, chips</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">US Commerce Secretary Howard Lutnick was grilled before a Senate committee Thursday as lawmakers from both sides of the aisle questioned how his department managed the sale of advanced chips key to developing AI.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Tech · Global</span><h2 class="poster-headline">Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it</h2></div><span class="poster-brand">TechCrunch</span></div><div class="pure-body"><p class="story-copy">After a bumpy year, Murati&#x27;s Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.</p><div class="story-foot"><span class="story-source">TechCrunch &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="investing-finance"><h2 class="topic-head"><span>Investing &amp; Finance</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/wealth/invest/exploring-the-vitality-of-the-process-through-different-market-cycles-nobody-claps-for/articleshow/136821730.cms" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://img.etimg.com/photo/msid-136821730,imgsize-46316.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Investing &amp; Finance · India</span><h2 class="poster-headline">Exploring the vitality of the process through different market cycles nobody claps for</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">Amit Manral of Opulence Wealth argues that investment planning should focus on a disciplined process rather than promised returns.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 17, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.cnbc.com/2026/12/16/santa-claus-rally-qqq-put-spread-hedge.html" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://image.cnbcfm.com/api/v1/image/108572266-17974387882026-12-16t163033z_731114955_rc219pa3oszc_rtrmadp_0_usa-stocks.jpeg?v=1797438849&amp;w=1920&amp;h=1080" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Investing &amp; Finance · Global</span><h2 class="poster-headline">The &#x27;Santa Claus&#x27; rally looks in doubt. Here&#x27;s how to hedge</h2></div><span class="poster-brand">CNBC</span></div><div class="pure-body"><p class="story-copy">Mike Khouw shows how a January put spread on QQQ could cushion a further tech sell-off, with protection capped below the lower strike.</p><div class="story-foot"><span class="story-source">CNBC &middot; Dec 16, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="digital-marketing"><h2 class="topic-head"><span>Digital Marketing</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://ppc.land/brussels-counted-cookie-banner-time-twice-parliament-study-says/" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://ppc.land/content/images/2026/12/EU-Parliament-study-finds-the-Commission-s-cookie-banner-savings-count-user-time-twice.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Digital Marketing · Global</span><h2 class="poster-headline">Brussels counted cookie banner time twice, Parliament study says</h2></div><span class="poster-brand">PPC Land</span></div><div class="pure-body"><p class="story-copy">€4.5bn of user time, then €500m more for the same clicks. Ad revenue effects on publishers were left out too. What will MEPs take into talks with governments?</p><div class="story-foot"><span class="story-source">PPC Land &middot; Dec 18, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+</main></body></html>
