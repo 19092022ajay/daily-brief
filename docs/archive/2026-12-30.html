@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brief · Wednesday, 30 December 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #0A0A0A;
+      --body: #262626;
+      --muted: #525252;
+      --rule: #E2E5EA;
+      --breaking: #D90429;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 32px 84px;
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--ink);
+      padding: 16px 0 14px;
+      margin-bottom: 40px;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #0A0C10;
+    }
+
+    .poster.g1{background:linear-gradient(160deg,#1b2a41,#0A0C10)}.poster.g2{background:linear-gradient(160deg,#3a1c1c,#0A0C10)}.poster.g3{background:linear-gradient(160deg,#14332b,#0A0C10)}.poster.g4{background:linear-gradient(160deg,#2b2347,#0A0C10)}.poster.g5{background:linear-gradient(160deg,#3b2f14,#0A0C10)}.poster.g6{background:linear-gradient(160deg,#10333f,#0A0C10)}
+    .poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story-link:hover .poster img { transform: scale(1.03); }
+
+    .poster-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 82% 62% at 14% 16%,
+        rgba(0, 0, 0, 0.44) 0%,
+        rgba(0, 0, 0, 0.14) 55%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .poster-top {
+      position: absolute;
+      top: 6.5%;
+      left: 6%;
+      right: 16%;
+      z-index: 2;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .kicker-breaking { background: var(--breaking); color: #FFFFFF; }
+    .kicker-normal { background: #0A0A0A; color: #FFFFFF; }
+
+    .poster-headline {
+      margin: 0;
+      color: #FFFFFF;
+      font-size: clamp(23px, 2.5vw, 32px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.36);
+    }
+
+    .poster-brand {
+      position: absolute;
+      right: 5.5%;
+      bottom: 4.5%;
+      z-index: 2;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .split-row.closing {
+      padding-top: 44px;
+      padding-bottom: 24px;
+      margin-bottom: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .split-index {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .split-index.breaking { color: var(--breaking); }
+
+    .split-copy-box {
+      border-left: 3px solid var(--ink);
+      padding-left: 22px;
+    }
+
+    .split-copy-box.breaking { border-left-color: var(--breaking); }
+
+    .pure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 44px;
+      row-gap: 44px;
+      margin-bottom: 44px;
+    }
+
+    .pure-entry {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .pure-body {
+      padding-top: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .story-copy {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--body);
+    }
+
+    .story-foot {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .story-source { font-weight: 600; color: var(--muted); }
+    .story-cta { font-weight: 700; color: var(--ink); }
+    .story-link:hover .story-cta { text-decoration: underline; text-underline-offset: 3px; }
+
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -14px 0 34px; font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+    .topnav a { color: var(--muted); text-decoration: none; }
+    .topnav a:hover { color: var(--ink); }
+    .topic { margin-bottom: 20px; scroll-margin-top: 16px; }
+    .topic-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 22px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .topic-head.breaking { border-bottom-color: var(--breaking); color: var(--breaking); }
+    .head-note { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+    @media (max-width: 767px) {
+      .shell { padding: 0 0 56px; }
+      .masthead { padding: 16px 20px 14px; margin-bottom: 0; }
+      .split-row, .split-row.closing {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 0 28px;
+        margin-bottom: 0;
+        border-top: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .split-right, .pure-body { padding: 18px 20px 0; }
+      .split-index { display: none; }
+      .split-copy-box { border-left: 0; padding-left: 0; }
+      .pure-grid { grid-template-columns: 1fr; row-gap: 0; margin-bottom: 0; }
+      .pure-entry { padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+      .poster-headline { font-size: 27px; }
+      .topnav { margin: 16px 20px 24px; }
+      .topic { margin-top: 28px; margin-bottom: 0; }
+      .topic-head { margin: 0 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell"><header class="masthead"><h1>Wednesday, 30 December 2026</h1></header>
+<nav class="topnav"><a href="#breaking">Breaking</a><a href="#business">Business</a><a href="#markets">Markets</a><a href="#economics">Economics</a><a href="#geopolitics">Geopolitics</a><a href="#politics">Politics</a><a href="#tech">Tech</a><a href="#investing-finance">Investing &amp; Finance</a><a href="#digital-marketing">Digital Marketing</a></nav>
+<section class="topic" id="breaking"><h2 class="topic-head breaking">Breaking</h2><a class="story-link split-row" href="https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4778/live/9740ef40-03f6-11f2-b436-6f12950215c0.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">Google says cutting-edge AI code stolen in Christmas hack</h2></div><span class="poster-brand">BBC News</span></div><div class="split-right"><div class="split-index breaking">01 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a><a class="story-link split-row" href="https://www.thehindu.com/news/national/cyber-fraud-network-busted-in-delhi-23-arrested-8000-crore-cryptocurrency-trail-exposed/article71872233.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://th-i.thgim.com/public/incoming/gwiinq/article71872263.ece/alternates/LANDSCAPE_1200/2026-12-18T090321Z_277637525_RC271PAJUWKH_RTRMADP_3_CRYPTO-BITCOIN-CITIGROUP.JPG" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">Cyber fraud network busted in Delhi, 23 arrested; ₹8,000-crore cryptocurrency trail exposed</h2></div><span class="poster-brand">The Hindu</span></div><div class="split-right"><div class="split-index breaking">02 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">The operation, code-named &#x27;Operation Crypto Crackdown&#x27;, exposed a suspected cryptocurrency trail involving USDT transactions worth Rs 8,000 crore</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a><a class="story-link split-row" href="https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/927c/live/5a0121d0-0438-11f2-867a-3f6d23f2a099.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-breaking">Breaking</span><h2 class="poster-headline">Co-pilot who survived Nigeria plane crash dies in hospital</h2></div><span class="poster-brand">BBC News</span></div><div class="split-right"><div class="split-index breaking">03 &middot; Breaking</div><div class="split-copy-box breaking"><p class="story-copy">All five crew members are now dead - investigators are trying to determine the cause of the crash.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></div></a></section>
+<section class="topic" id="business"><h2 class="topic-head"><span>Business</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindubusinessline.com/companies/dixon-terminates-display-unit-jv-pact-with-chinese-firm-hkc-overseas/article71872396.ece" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://bl-i.thgim.com/public/incoming/qs7o0z/article71858369.ece/alternates/LANDSCAPE_1200/IMG_BL11_PARTNERSHIP_5_1_FQ825IAE.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Business · India</span><h2 class="poster-headline">Dixon terminates display unit JV pact with Chinese firm HKC Overseas</h2></div><span class="poster-brand">The Hindu BusinessLine</span></div><div class="pure-body"><p class="story-copy">In August 2025, Dixon had signed the SSHA with HKC Corporation to form a joint venture for manufacturing of electronic displays under a joint venture named Dixon Display Technologies LTD</p><div class="story-foot"><span class="story-source">The Hindu BusinessLine &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.bbc.co.uk/news/articles/cw077zpv8kyko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3367/live/bdcc5ac0-039a-11f2-961e-b970dd85c568.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Business · Global</span><h2 class="poster-headline">Young people have &#x27;important part&#x27; in politics</h2></div><span class="poster-brand">BBC News</span></div><div class="pure-body"><p class="story-copy">Young politicians across the Channel Islands say they want to bring a younger voice into politics.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="markets"><h2 class="topic-head"><span>Markets</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/markets/forex/forex-news/india-rupee-rupee-lingers-near-one-month-low-as-dollar-climbs-oil-firms-step-up-bids/articleshow/137167014.cms" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://img.etimg.com/photo/msid-137167014,imgsize-45838.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Markets · India</span><h2 class="poster-headline">Rupee lingers near one-month low as dollar climbs, oil firms step up bids</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">The rupee weakened Wednesday as a stronger dollar and state-run oil firms’ purchases added pressure. The RBI let refiners source most dollars in markets, reducing direct reserve sales but leaving recovery more exposed to demand.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html" target="_blank" rel="noopener noreferrer"><div class="poster g3"><img src="https://image.cnbcfm.com/api/v1/image/108577123-1798084865868-gettyimages-2308778318-ksl26089664.jpeg?v=1798085035&amp;w=1920&amp;h=1080" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Markets · Global</span><h2 class="poster-headline">From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026</h2></div><span class="poster-brand">CNBC</span></div><div class="pure-body"><p class="story-copy">South Korea’s AI boom reshaped chip workers’ pay, drew students to semiconductor degrees and brought AI into public services and pop culture.</p><div class="story-foot"><span class="story-source">CNBC &middot; Dec 28, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="economics"><h2 class="topic-head"><span>Economics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/news/economy/policy/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity/articleshow/137165988.cms" target="_blank" rel="noopener noreferrer"><div class="poster g3"><img src="https://img.etimg.com/photo/msid-137165988,imgsize-78968.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Economics · India</span><h2 class="poster-headline">India tests homegrown AI for translation of Parliament proceedings</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">Government departments can deploy indigenous artificial intelligence (AI) models developed under the IndiaAI Mission for drafting, summarising and translating official documents within secure government networks, the Ministry of…</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.theguardian.com/business/live/2026/dec/30/uk-house-price-growth-interest-rates-stock-markets-latest-news-updates" target="_blank" rel="noopener noreferrer"><div class="poster g4"><img src="https://i.guim.co.uk/img/media/4cf253d535975639f7600f86948699d93b532733/0_0_3220_2576/master/3220.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=846e0ae4c3d4b926944da87f90210cf7" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Economics · Global</span><h2 class="poster-headline">Japan and South Korea’s stock markets surged in 2026 thanks to AI boom – business live</h2></div><span class="poster-brand">The Guardian</span></div><div class="pure-body"><p class="story-copy">Nikkei and Kospi indices both post double-digit gains, after their final trading day of 2026 In London, the stock market is ending the year on the front foot.</p><div class="story-foot"><span class="story-source">The Guardian &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="geopolitics"><h2 class="topic-head"><span>Geopolitics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindu.com/news/international/ukraine-miners-trapped-by-blackout-rescue-efforts-underway/article71872049.ece" target="_blank" rel="noopener noreferrer"><div class="poster g4"><img src="https://th-i.thgim.com/public/incoming/bezxlj/article71872148.ece/alternates/LANDSCAPE_1200/AFP_E3MF963.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Geopolitics · India</span><h2 class="poster-headline">Ukraine miners trapped by blackout, rescue efforts underway</h2></div><span class="poster-brand">The Hindu</span></div><div class="pure-body"><p class="story-copy">In the northeast, Kharkiv city council reported a total power outage in the city and the surrounding region, which it attributed to strikes on nearby critical infrastructure</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer"><div class="poster g5"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6db1/live/6f6206e0-0440-11f2-b462-6bbda1ac84cb.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Geopolitics · Global</span><h2 class="poster-headline">Adoption rights campaigner Philomena Lee dies</h2></div><span class="poster-brand">BBC News</span></div><div class="pure-body"><p class="story-copy">Her search for the son she was forced to give up for adoption inspired the Oscar-nominated film Philomena and lead to real-world change.</p><div class="story-foot"><span class="story-source">BBC News &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="politics"><h2 class="topic-head"><span>Politics</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://www.thehindu.com/news/cities/Hyderabad/hyderabad-traffic-curbs-around-nampally-exhibition-grounds-from-january-1-february-15-4-pm-to-midnight/article71872283.ece" target="_blank" rel="noopener noreferrer"><div class="poster g5"><img src="https://th-i.thgim.com/public/news/cities/Hyderabad/t7sjog/article71872436.ece/alternates/LANDSCAPE_1200/Image%20-%202026-12-30T161701.103.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Politics · India</span><h2 class="poster-headline">Hyderabad | Traffic curbs around Nampally Exhibition Grounds from January 1-February 15, 4 p.m. to midnight</h2></div><span class="poster-brand">The Hindu</span></div><div class="pure-body"><p class="story-copy">Hyderabad Traffic Police announces details on parking arrangements for 700 four-wheelers and 1,100 two-wheelers in 12 locations</p><div class="story-foot"><span class="story-source">The Hindu &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.theguardian.com/world/2026/dec/30/donald-trump-fever-dream-cuba-former-latin-america-expert" target="_blank" rel="noopener noreferrer"><div class="poster g6"><img src="https://i.guim.co.uk/img/media/d3125d0b75d6583c8f537e500612ea069004b2fe/11_250_4688_3750/master/4688.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=88486b456a133821e72b71edab145a6a" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Politics · Global</span><h2 class="poster-headline">Trump’s ‘fever dream’ of making Cuba a second Venezuela will fail, experts say</h2></div><span class="poster-brand">The Guardian</span></div><div class="pure-body"><p class="story-copy">John Feeley and others say profoundly different politics and histories make prospect of a ‘Cuban Delcy’ unlikely Donald Trump’s “tropical fever dream” of turning Cuba into a second Venezuela will founder, one of the US state…</p><div class="story-foot"><span class="story-source">The Guardian &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="tech"><h2 class="topic-head"><span>Tech</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/tech/startups/nexus-ventures-qualcomm-backed-moveinsync-technology-solutions-files-ipo-papers/articleshow/137162284.cms" target="_blank" rel="noopener noreferrer"><div class="poster g6"><img src="https://img.etimg.com/photo/msid-137162284,imgsize-1945490.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Tech · India</span><h2 class="poster-headline">Nexus, Bessemer-backed MoveInSync files draft papers for IPO</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy">MoveInSync&#x27;s IPO pairs a new share issue with an offer for sale, allowing Nexus and the founders to divest holdings.</p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://techcrunch.com/wp-content/uploads/2026/12/Alexandr-Wang.jpg?w=1024" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Tech · Global</span><h2 class="poster-headline">Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture</h2></div><span class="poster-brand">TechCrunch</span></div><div class="pure-body"><p class="story-copy">If you think anything is private anymore, ask Alexandr Wang how his day is going.</p><div class="story-foot"><span class="story-source">TechCrunch &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="investing-finance"><h2 class="topic-head"><span>Investing &amp; Finance</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://economictimes.indiatimes.com/wealth/save/bank-cyber-fraud-wipes-out-your-balance-who-is-liable-and-can-you-get-your-money-back/slideshow/137164144.cms" target="_blank" rel="noopener noreferrer"><div class="poster g1"><img src="https://img.etimg.com/photo/msid-137164131,imgsize-175629.cms" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Investing &amp; Finance · India</span><h2 class="poster-headline">Bank cyber fraud wipes out your balance? Who is liable and can you get your money back?</h2></div><span class="poster-brand">Economic Times</span></div><div class="pure-body"><p class="story-copy"></p><div class="story-foot"><span class="story-source">Economic Times &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a><a class="story-link pure-entry" href="https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://image.cnbcfm.com/api/v1/image/108476443-1793217956563-gettyimages-2301920785-KALSHI_MIDTERMS.jpeg?v=1794250769&amp;w=1920&amp;h=1080" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Investing &amp; Finance · Global</span><h2 class="poster-headline">2026 was a pivotal year for prediction markets. What awaits them in 2027</h2></div><span class="poster-brand">CNBC</span></div><div class="pure-body"><p class="story-copy">Sports helped drive prediction market growth in 2026. Here’s what courts and Congress may do next.</p><div class="story-foot"><span class="story-source">CNBC &middot; Dec 29, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+<section class="topic" id="digital-marketing"><h2 class="topic-head"><span>Digital Marketing</span><span class="head-note">India &middot; Global</span></h2><div class="pure-grid"><a class="story-link pure-entry" href="https://ppc.land/the-trip-was-off-klarna-still-said-pay-sweden-has-now-banned-that-answer/" target="_blank" rel="noopener noreferrer"><div class="poster g2"><img src="https://ppc.land/content/images/2026/12/Person_standing_at_empty_quay_587fbf41.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="poster-scrim"></div><div class="poster-top"><span class="kicker kicker-normal">Digital Marketing · Global</span><h2 class="poster-headline">The trip was off. Klarna still said pay. Sweden has now banned that answer</h2></div><span class="poster-brand">PPC Land</span></div><div class="pure-body"><p class="story-copy">Buyers of package trips got wrong answers after their travel firm went bust in 2025. Repeating the mistake could now cost the lender SEK 3m. Who owes what?</p><div class="story-foot"><span class="story-source">PPC Land &middot; Dec 30, 2026</span><span class="story-cta">Read full report &rarr;</span></div></div></a></div></section>
+</main></body></html>
